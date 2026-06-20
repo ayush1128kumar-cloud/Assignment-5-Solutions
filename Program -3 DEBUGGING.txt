@@ -1,5 +1,5 @@
 Program -3 DEBUGGING
-Here is the concised, direct version for 3.c without the extra explanation:
+
 
 Syntax Errors
 Line 100: backup = stock; - Cannot assign arrays directly.
