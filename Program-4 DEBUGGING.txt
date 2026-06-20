@@ -1,0 +1,47 @@
+Program-4 DEBUGGING
+Syntax error
+Line 63: category = "Electronics"; - Cannot assign strings with = after declaration. Use strcpy().
+
+Line 111: backupRevenue = revenue; - Cannot assign arrays directly.
+
+Line 125: city = "Jaipur"; - Cannot assign strings with = after declaration. Use strcpy().
+
+Line 164: expenses = sales; - Cannot assign arrays directly.
+
+Line 188: printf("Report Generated Successfully\n") - Missing semicolon ;.
+
+Semantic & Type Mismatches
+Line 22: printf("Average Sales = %d\n", averageSales); - Wrong format specifier. Use %f for float.
+
+Line 69: stock["first"] = 100; - Array index must be an integer, not a string.
+
+Line 71: stock[2.7] = 200; - Array index must be an integer, not a float.
+
+Line 119: printf("%d\n", commission[0]); - Wrong format specifier. Use %f for float.
+
+Line 184: printf("%s\n", feedback[0]); - Wrong format specifier. Used %s (string) for an integer value, which will cause a crash. Use %d.
+
+Logical Errors
+Line 20: averageSales = totalSales / 5; - Integer division loses decimal values. Use 5.0.
+
+Line 30: if(sales[i] < highestSale) - Wrong condition to find the highest sale. Use >.
+
+Line 104: if(revenue[2] = 3000) - Used assignment = instead of comparison ==.
+
+Line 138: printf("%s\n", branch); - Missing null terminator \0 for the string, will print garbage values.
+
+Runtime & Pointer Errors
+Line 87: scanf("%d", orders[i]); - Missing & before the array element.
+
+Array Bounds (Out of Bounds)
+Line 44: monthlySales[5] = 250; - Index 5 does not exist (size is 5).
+
+Line 48: for(int i=0;i<=5;i++) - Out of bounds. Use i<5.
+
+Line 57: strcpy(product,"LaptopComputer"); - Buffer overflow. Array size 8 is too small for a 15-character string.
+
+Line 144: for(int i=0;i<=5;i++) - Out of bounds. Use i<5.
+
+Line 158: strcpy(department,"Marketing"); - Buffer overflow. Array size 6 is too small for a 10-character string.
+
+Line 170: ratings[-1] = 5; - Negative indices are out of bounds in C.

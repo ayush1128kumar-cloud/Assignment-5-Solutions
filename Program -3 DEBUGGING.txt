@@ -1,0 +1,45 @@
+Program -3 DEBUGGING
+Here is the concised, direct version for 3.c without the extra explanation:
+
+Syntax Errors
+Line 100: backup = stock; - Cannot assign arrays directly.
+
+Line 132: city = "Jaipur"; - Cannot assign strings with = after declaration. Use strcpy().
+
+Line 170: count = inventory; - Cannot assign arrays directly.
+
+Line 198: return 0 - Missing semicolon ;.
+
+Semantic & Type Mismatches
+Line 108: printf("%d\n", salary[0]); - Wrong format specifier. Use %f for float.
+
+Line 140: inventory["one"] = 100; - Array index must be an integer, not a string.
+
+Line 142: inventory[2.5] = 200; - Array index must be an integer, not a float.
+
+Logical Errors
+Line 20: average = total / 5; - Integer division loses decimal values. Use 5.0.
+
+Line 38: if(marks[i] > lowest) - Wrong condition to find the lowest mark. Use <.
+
+Line 93: if(stock[2] = 30) - Used assignment = instead of comparison ==.
+
+Line 164: printf("%s\n", college); - Missing null terminator \0 for the string.
+
+Runtime & Pointer Errors
+Line 70: scanf("%s",&branch); - Remove & when reading a string into an array.
+
+Line 116: scanf("%d", result[i]); - Missing & before the array element.
+
+Array Bounds (Out of Bounds)
+Line 55: for(int i=0;i<=5;i++) - Out of bounds. Use i<5.
+
+Line 64: strcpy(subject,"Programming"); - Buffer overflow. Array is too small for the string.
+
+Line 82: fees[5] = 100000; - Index 5 does not exist (size is 5).
+
+Line 151: for(int i=0;i<=5;i++) - Out of bounds. Use i<5.
+
+Line 176: strcpy(course,"Computer"); - Buffer overflow. Array is too small.
+
+Line 184: for(int i=0;i<=5;i++) - Out of bounds. Use i<5.

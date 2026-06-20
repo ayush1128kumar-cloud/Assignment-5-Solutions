@@ -1,0 +1,37 @@
+Program 5- DEBUGGING
+### Syntax Error
+
+* **Line 80:** `department = "InformationTechnology";` - Cannot assign strings with `=` after declaration. Use `strcpy()`.
+* **Line 128:** `backup = inventory;` - Cannot assign arrays directly.
+* **Line 142:** `city = "Jaipur";` - Cannot assign strings with `=` after declaration. Use `strcpy()`.
+* **Line 197:** `scores = marks;` - Cannot assign arrays directly.
+
+### Semantic & Type Mismatches
+
+* **Line 24:** `printf("Average = %d\n", average);` - Wrong format specifier. Use `%f` for float.
+* **Line 86:** `fees["two"] = 50000;` - Array index must be an integer, not a string.
+* **Line 88:** `fees[4.5] = 70000;` - Array index must be an integer, not a float.
+* **Line 136:** `printf("%d\n", salary[0]);` - Wrong format specifier. Use `%f` for float.
+* **Line 191:** `printf("%s\n", feedback[0]);` - Wrong format specifier. Used `%s` (string) for an integer value, which will cause a crash. Use `%d`.
+
+### Logical Errors
+
+* **Line 22:** `average = total / 10;` - Integer division loses decimal values. Use `10.0`.
+* **Line 32:** `if(marks[i] < highest)` - Wrong condition to find the highest mark. Use `>`.
+* **Line 44:** `if(marks[i] > lowest)` - Wrong condition to find the lowest mark. Use `<`.
+* **Line 120:** `if(inventory[2] = 30)` - Used assignment `=` instead of comparison `==`.
+* **Line 155:** `printf("%s\n", branch);` - Missing null terminator `\0` for the string, will print garbage values.
+
+### Runtime & Pointer Errors
+
+* **Line 104:** `scanf("%d", result[i]);` - Missing `&` before the array element.
+
+### Array Bounds (Out of Bounds)
+
+* **Line 60:** `attendance[10] = 0;` - Index 10 does not exist in an array of size 10 (valid indices are 0 to 9).
+* **Line 64:** `for(int i=0;i<=10;i++)` - Out of bounds. Use `i<10`.
+* **Line 74:** `strcpy(subject,"DataStructures");` - Buffer overflow. Array size 10 is too small for a 15-character string (including null terminator).
+* **Line 161:** `for(int i=0;i<=5;i++)` - Out of bounds. Use `i<5`.
+* **Line 175:** `strcpy(course,"Programming");` - Buffer overflow. Array size 8 is too small for a 12-character string.
+* **Line 183:** `ratings[-1] = 10;` - Negative indices are out of bounds in C.
+* **Line 208:** `printf("%d\n", temp[5]);` - Index 5 does not exist in an array of size 5.

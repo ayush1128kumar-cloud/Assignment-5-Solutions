@@ -1,0 +1,80 @@
+Program 1-DEBUGGING
+
+### Syntax Errors
+
+* **Line 6:** Missing semicolon `;` at the end of the array declaration.
+* **Line 92:** `inventory = prices;` - Direct assignment of one array to another is not allowed in C.
+* **Line 100:** `city = "Jaipur";` - Strings cannot be directly assigned to a character array after declaration using the `=` operator.
+
+### Semantic & Type Mismatches
+
+* **Line 22:** `printf("Average = %d\n", average);` - Using the wrong format specifier `%d` for a `float` variable. It should be `%f`.
+* **Line 53:** `attendance["one"] = 1;` - Invalid array index. Indices must be integers, not strings.
+* **Line 55:** `attendance[2.5] = 1;` - Invalid array index. Indices must be integers, not floating-point numbers.
+* **Line 78:** `grade[0] = "A";` - Type mismatch. Double quotes denote a string literal, but a `char` array element requires a single character wrapped in single quotes (`'A'`).
+* **Line 96:** `printf("%d\n", salary[0]);` - Using the wrong format specifier `%d` for a `float` array element. It should be `%f`.
+
+### Logical Errors
+
+* **Line 20:** `average = total / 5;` - Integer division truncates the decimal value. It should be `total / 5.0` to yield a precise floating-point result.
+* **Line 80:** `printf("%s\n", grade);` - Printing a character array as a string without explicitly adding a null terminator (`\0`) will print garbage values.
+* **Line 86:** `if(prices[2] = 300)` - Using the assignment operator `=` instead of the equality comparison operator `==` inside an `if` condition.
+
+### Runtime & Pointer Errors
+
+* **Line 67:** `scanf("%d", arr[i]);` - Missing the address-of operator `&` before the variable. It should be `&arr[i]`. This causes memory corruption and a Segmentation Fault during runtime.
+
+### Array Bounds (Out of Bounds) Errors
+
+* **Line 12:** `for(int i=0;i<=5;i++)` - Out-of-bounds error. The loop condition should be `i<5` because array indices for size 5 run from 0 to 4.
+* **Line 31:** `scores[5] = 60;` - Out-of-bounds assignment. Index 5 does not exist in an array of size 5.
+* **Line 44:** `strcpy(subject,"Programming");` - Buffer overflow. The `subject` array size is 5, which cannot hold the 12-byte string "Programming" (11 characters + 1 null terminator).
+* **Line 60:** `for(int i=0;i<=5;i++)` - Out-of-bounds error. The loop attempts to access index 5.
+* **Line 104:** `for(int i=0;i<=5;i++)` - Out-of-bounds error. The loop attempts to access index 5.
+ 
+
+***Program 2- DEBUGGING 
+Syntax Errors
+Line 92: branch = "IT"; - Direct assignment of a string to a character array after declaration is not allowed. You must use strcpy().
+
+Line 156: backup = stock; - Direct assignment of one array to another is not valid in C.
+
+Line 194: count = inventory; - Array assignment is not allowed.
+
+Line 200: printf("Program Ended\n") - Missing semicolon ; at the end of the statement.
+
+Semantic & Type Mismatches
+Line 38: printf("Average = %d\n", average); - Using the wrong format specifier %d for a float variable. It should be %f or %.2f.
+
+Line 112: fees["two"] = 50000; - Invalid array index. Indices must be integers, not strings.
+
+Line 114: fees[3.5] = 60000; - Invalid array index. Indices must be integers, not floating-point numbers.
+
+Line 166: printf("%d\n", salary[0]); - Using the wrong format specifier %d for a float array element. It should be %f.
+
+Logical Errors
+Line 29: sum = numbers[i]; - This overwrites the sum variable in every iteration instead of adding to it. It should be sum += numbers[i];.
+
+Line 36: average = sum / 10; - Integer division truncates the decimal value. It should be sum / 10.0.
+
+Line 50: if(marks[i] < highest) - The condition is wrong for finding the highest mark. It will actually find the lowest mark. It should be if(marks[i] > highest).
+
+Line 106: printf("%s\n", college); - Printing the college array as a string (%s) will print garbage values because a null terminator ('\0') was never added at college[5].
+
+Line 148: if(stock[2] = 300) - Using the assignment operator = instead of the equality comparison operator == inside an if condition.
+
+Runtime & Pointer Errors
+Line 132: scanf("%d", result[i]); - Missing the address-of operator & before the variable. It should be &result[i]. This causes memory corruption and a Segmentation Fault during runtime.
+
+Array Bounds (Out of Bounds) Errors
+Line 18: for(int i=0;i<=10;i++) - Out-of-bounds error. An array of size 10 has indices from 0 to 9. The condition should be i<10.
+
+Line 69: attendance[5] = 1; - Out-of-bounds assignment. Index 5 does not exist in an array of size 5.
+
+Line 73: for(int i=0;i<=5;i++) - Out-of-bounds error. The loop attempts to access index 5.
+
+Line 84: strcpy(subject,"ComputerScience"); - Buffer overflow. The subject array size is 10, which cannot hold the 16-byte string "ComputerScience".
+
+Line 172: for(int i=0;i<=5;i++) - Out-of-bounds error. The loop attempts to access index 5.
+
+Line 186: strcpy(city,"JaipurCity"); - Buffer overflow. The city array size is 8, which cannot hold the 11-byte string "JaipurCity".
